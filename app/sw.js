@@ -1,7 +1,7 @@
 /* Owan · service worker: faz o app funcionar sem internet.
    Guarda o app, as fotos (800 e 1600) e os áudios na primeira visita.
    Quando mudar fotos ou áudios, aumente o número de VERSAO. */
-const VERSAO = 'owan-v7';
+const VERSAO='owan-v8';
 const FONTES = 'owan-fontes-v1';
 const BASE = self.registration.scope;
 const NUCLEO = ['index.html'];

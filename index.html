@@ -151,25 +151,33 @@ footer img{display:block;height:44px;width:auto}
 @keyframes up{from{transform:translateY(26px);opacity:0}}
 .sheet .x{position:absolute;top:10px;right:10px;width:48px;height:48px;display:grid;place-items:center}
 .sheet .x .bg{--c:#FFE28F;border-radius:50%}
+.sheet .x:focus-visible{outline:3px solid #3D1F16;outline-offset:3px;border-radius:50%}
+.sheet h2:focus{outline:none}
 .sheet .x svg{width:22px;height:22px}
 .sheet .tag{display:inline-block;padding:2px 14px;font-weight:800;font-size:14px;color:#fff}
 .sheet .tag .bg{--c:#D63B1F;border-radius:999px}
 .sheet h2{margin-top:12px;font-size:28px;line-height:1.15;font-weight:900;padding-right:44px}
 .sheet .intro{margin-top:8px;font-size:17px}
-.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
 .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
 .steps .n{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff}
 .steps .n .bg{--c:#D63B1F;border-radius:50%}
 .steps .t{padding-top:7px;font-size:18px;line-height:1.35}
 .steps .t b{font-weight:900}
 .steps .ico{display:inline-block;vertical-align:-5px;margin:0 2px}
+.note.pc{display:none;margin-top:16px}
+.is-pc .note.pc{display:block}
+.note .host{word-break:break-all}
+.now{margin-top:18px}
+.now[hidden]{display:none}
 .note{margin-top:20px;padding:14px 16px;font-size:16px;font-weight:700}
 .note .bg{--c:#FFE28F;--r:22px}
 .warn .bg{--c:#FFCB45}
 .warn{display:none;margin-top:14px}
 .warn.show{display:block}
-.warn .btn{margin-top:10px}
-.go{display:flex;margin-top:22px;width:100%;min-height:72px;padding:0 24px;font-size:24px}
+.warn .btn{display:flex;width:max-content;margin-top:10px}
+.go{display:flex;margin-top:22px;width:100%;min-height:64px;padding:0 24px;font-size:22px}
+.close-txt{text-align:center;width:max-content;max-width:100%}
 .close-txt{display:block;margin:12px auto 0;padding:10px 16px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 
 /* barra de rolagem: escondida na página, verde nas áreas internas (igual ao app) */
@@ -212,14 +220,24 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   .sheet{width:100%;max-height:92dvh;padding:28px 20px calc(22px + env(safe-area-inset-bottom));border-radius:0}
   .sheet .bg{--r:30px}
   .sheet h2{font-size:25px}
-  .steps .t{font-size:17px}
+  .steps .t{font-size:16.5px;padding-top:6px}
+  .steps{gap:12px}
+  .steps li{grid-template-columns:40px minmax(0,1fr);gap:12px}
+  .steps .n{width:40px;height:40px;font-size:20px}
+  .sheet .intro{font-size:16px}
+  .note{font-size:15px}
+  .go{min-height:60px;font-size:21px;margin-top:18px}
+  .b-l,.b-l2{white-space:nowrap}
 }
 @media (max-width:380px){
   .card h1{font-size:24px}
   .b-xl{font-size:24px;gap:8px}
   .b-xl2{font-size:23px;gap:8px}
-  .b-l{font-size:19px}
-  .b-l2{font-size:19px}
+  .b-l{font-size:18px;gap:8px;padding:0 12px}
+  .b-l2{font-size:18px;gap:8px;padding:0 12px}
+  .b-l svg,.b-l2 svg{width:24px;height:24px}
+  .sheet{padding:24px 16px calc(18px + env(safe-area-inset-bottom))}
+  .sheet h2{font-size:23px}
   .pill{font-size:14px}
   .sticker{right:12px;font-size:17px}
   .steps li{grid-template-columns:38px minmax(0,1fr);gap:10px}
@@ -244,6 +262,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-pc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></g></symbol>
+    <symbol id="i-dots-h" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/></g></symbol>
     <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="19" r="2.4"/></g></symbol>
   </defs>
 </svg>
@@ -476,22 +495,26 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 </div>
 
 <!-- ============ JANELAS: PASSO A PASSO ============ -->
+<!-- Os passos são feitos nesta mesma página: o ícone instalado sempre abre o app (/app/). -->
 <div class="modal" id="m-android" role="dialog" aria-modal="true" aria-labelledby="t-android" hidden>
   <div class="sheet w">
     <span class="bg big"></span>
     <button type="button" class="x w" data-close aria-label="Fechar"><span class="bg"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#3D1F16" stroke-width="3" stroke-linecap="round"/></svg></button>
     <span class="tag w"><span class="bg"></span>Android</span>
-    <h2 id="t-android">Instalar no&nbsp;Android</h2>
-    <p class="intro">São quatro toques. O&nbsp;ícone do&nbsp;Owan fica na&nbsp;sua tela inicial, como qualquer outro&nbsp;app.</p>
+    <h2 id="t-android" tabindex="-1">Instalar no&nbsp;Android</h2>
+    <p class="intro">Faça direto aqui, no <b>Chrome</b>. Leva poucos&nbsp;segundos.</p>
+    <div class="note pc w"><span class="bg"></span>Você está no&nbsp;computador. Abra <b class="host">este site</b> no&nbsp;navegador do&nbsp;celular e&nbsp;siga os&nbsp;passos por&nbsp;lá.</div>
+    <div class="note warn w" id="and-warn"><span class="bg"></span>Você parece estar num&nbsp;navegador dentro de&nbsp;outro app (como Instagram ou&nbsp;WhatsApp). Copie o&nbsp;endereço e&nbsp;abra no&nbsp;Chrome.
+      <button type="button" class="btn b-s copy-link"><span class="bg"></span>Copiar endereço</button>
+    </div>
+    <button type="button" class="btn go now" id="and-now" hidden><span class="bg"></span>Instalar agora</button>
     <ol class="steps">
-      <li><span class="n w"><span class="bg"></span>1</span><div class="t">Toque em&nbsp;<b>Abrir o&nbsp;Owan</b>, aqui embaixo.</div></li>
-      <li><span class="n w"><span class="bg"></span>2</span><div class="t">No&nbsp;Chrome, toque nos três pontinhos <svg class="ico" width="24" height="24" aria-label="menu"><use href="#i-dots"/></svg> no&nbsp;canto de&nbsp;cima.</div></li>
-      <li><span class="n w"><span class="bg"></span>3</span><div class="t">Escolha <b>Instalar app</b>. Em&nbsp;alguns celulares aparece como <b>Adicionar à&nbsp;tela&nbsp;inicial</b>.</div></li>
-      <li><span class="n w"><span class="bg"></span>4</span><div class="t">Confirme em&nbsp;<b>Instalar</b>. Pronto: é&nbsp;só abrir pelo&nbsp;ícone.</div></li>
+      <li><span class="n w"><span class="bg"></span>1</span><div class="t">Toque nos três pontinhos <svg class="ico" width="22" height="22" aria-label="menu"><use href="#i-dots"/></svg> no&nbsp;canto de&nbsp;cima do&nbsp;Chrome.</div></li>
+      <li><span class="n w"><span class="bg"></span>2</span><div class="t">Toque em <b>Instalar e&nbsp;criar atalho</b>. Em&nbsp;versões mais antigas, o&nbsp;nome é <b>Adicionar à&nbsp;tela&nbsp;inicial</b>.</div></li>
+      <li><span class="n w"><span class="bg"></span>3</span><div class="t">Escolha <b>Instalar</b>. A&nbsp;tigela do&nbsp;Owan aparece na&nbsp;sua tela.</div></li>
     </ol>
-    <div class="note w"><span class="bg"></span>Os passos 2 a&nbsp;4 são feitos depois que o&nbsp;Owan abrir. Se&nbsp;o&nbsp;navegador oferecer a&nbsp;instalação sozinho, é&nbsp;só aceitar.</div>
-    <a class="btn go" href="/app/?instalar=android" data-go><span class="bg"></span>Abrir o&nbsp;Owan</a>
-    <button type="button" class="close-txt" data-close>Agora não</button>
+    <button type="button" class="btn go" data-close><span class="bg"></span>Entendi</button>
+    <a class="close-txt" href="/app/">Prefiro usar no&nbsp;navegador</a>
   </div>
 </div>
 
@@ -500,20 +523,19 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     <span class="bg big"></span>
     <button type="button" class="x w" data-close aria-label="Fechar"><span class="bg"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#3D1F16" stroke-width="3" stroke-linecap="round"/></svg></button>
     <span class="tag w"><span class="bg"></span>iPhone</span>
-    <h2 id="t-ios">Instalar no&nbsp;iPhone</h2>
-    <p class="intro">No&nbsp;iPhone a&nbsp;instalação é&nbsp;feita pelo <b>Safari</b> e&nbsp;leva menos de&nbsp;um&nbsp;minuto.</p>
+    <h2 id="t-ios" tabindex="-1">Instalar no&nbsp;iPhone</h2>
+    <p class="intro">Faça direto aqui, no <b>Safari</b>. Leva poucos&nbsp;segundos.</p>
+    <div class="note pc w"><span class="bg"></span>Você está no&nbsp;computador. Abra <b class="host">este site</b> no&nbsp;navegador do&nbsp;celular e&nbsp;siga os&nbsp;passos por&nbsp;lá.</div>
     <div class="note warn w" id="ios-warn"><span class="bg"></span>Você parece estar num&nbsp;navegador dentro de&nbsp;outro app (como Instagram ou&nbsp;WhatsApp). Copie o&nbsp;endereço e&nbsp;abra no&nbsp;Safari.
-      <button type="button" class="btn b-s" id="copy-link"><span class="bg"></span>Copiar endereço</button>
+      <button type="button" class="btn b-s copy-link"><span class="bg"></span>Copiar endereço</button>
     </div>
     <ol class="steps">
-      <li><span class="n w"><span class="bg"></span>1</span><div class="t">Toque em&nbsp;<b>Abrir o&nbsp;Owan</b>, aqui embaixo.</div></li>
-      <li><span class="n w"><span class="bg"></span>2</span><div class="t">Toque no&nbsp;botão <b>Compartilhar</b> <svg class="ico" width="24" height="24" aria-label="compartilhar"><use href="#i-share"/></svg>, na&nbsp;barra do&nbsp;Safari.</div></li>
-      <li><span class="n w"><span class="bg"></span>3</span><div class="t">Role a&nbsp;lista e&nbsp;toque em&nbsp;<b>Adicionar à&nbsp;Tela de&nbsp;Início</b>.</div></li>
-      <li><span class="n w"><span class="bg"></span>4</span><div class="t">Toque em&nbsp;<b>Adicionar</b>, no&nbsp;canto de&nbsp;cima. O&nbsp;ícone do&nbsp;Owan aparece na&nbsp;tela.</div></li>
+      <li><span class="n w"><span class="bg"></span>1</span><div class="t">Toque nos três pontinhos <svg class="ico" width="22" height="22" aria-label="mais opções"><use href="#i-dots-h"/></svg> ao&nbsp;lado do&nbsp;endereço e&nbsp;depois em <b>Compartilhar</b>. Em&nbsp;iPhones mais antigos, toque direto em <b>Compartilhar</b> <svg class="ico" width="22" height="22" aria-label="compartilhar"><use href="#i-share"/></svg>.</div></li>
+      <li><span class="n w"><span class="bg"></span>2</span><div class="t">Role a&nbsp;lista para baixo e&nbsp;toque em <b>Adicionar à&nbsp;Tela de&nbsp;Início</b>.</div></li>
+      <li><span class="n w"><span class="bg"></span>3</span><div class="t">Toque em <b>Adicionar</b>. A&nbsp;tigela do&nbsp;Owan aparece na&nbsp;sua tela.</div></li>
     </ol>
-    <div class="note w"><span class="bg"></span>Faça os passos 2 a&nbsp;4 depois que o&nbsp;Owan abrir, e&nbsp;não nesta página. Assim o&nbsp;iPhone guarda o&nbsp;ícone certo e&nbsp;abre direto no&nbsp;app.</div>
-    <a class="btn go" href="/app/?instalar=ios" data-go><span class="bg"></span>Abrir o&nbsp;Owan</a>
-    <button type="button" class="close-txt" data-close>Agora não</button>
+    <button type="button" class="btn go" data-close><span class="bg"></span>Entendi</button>
+    <a class="close-txt" href="/app/">Prefiro usar no&nbsp;navegador</a>
   </div>
 </div>
 
@@ -539,12 +561,11 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     m.classList.add('open');
     body.classList.add('lock');
     current = m;
-    if (p === 'ios') {
-      var inApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|Snapchat|Twitter|LinkedInApp/i.test(ua);
-      document.getElementById('ios-warn').classList.toggle('show', inApp);
-    }
-    var first = m.querySelector('[data-close]');
-    if (first) first.focus();
+    var inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Snapchat|Twitter|LinkedInApp|; wv\)/i.test(ua);
+    var w = m.querySelector('.warn');
+    if (w) w.classList.toggle('show', inApp && platform === p);
+    var h = m.querySelector('h2');
+    if (h) h.focus({ preventScroll: true });
   }
   function close() {
     if (!current) return;
@@ -557,12 +578,19 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 
   // No Android, se o Chrome já oferecer a instalação, um toque instala direto.
   var installPrompt = null;
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installPrompt = e; });
+  var now = document.getElementById('and-now');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installPrompt = e; now.hidden = false; });
+  now.addEventListener('click', function () {
+    if (!installPrompt) return;
+    var ev = installPrompt; installPrompt = null; now.hidden = true;
+    ev.prompt();
+  });
   window.addEventListener('appinstalled', function () { installPrompt = null; close(); });
   function start(p) {
     if (p === 'android' && installPrompt) {
       var ev = installPrompt; installPrompt = null;
       ev.prompt();
+      now.hidden = true;
       ev.userChoice.then(function (r) { if (!r || r.outcome !== 'accepted') open('android'); });
       return;
     }
@@ -597,13 +625,20 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   });
 
   // Copiar endereço (aviso de navegador dentro de outro app).
-  var copy = document.getElementById('copy-link');
-  if (copy) copy.addEventListener('click', function () {
-    var url = location.href.split('#')[0];
-    var done = function () { copy.lastChild.textContent = 'Copiado!'; };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
-    else done();
+  document.querySelectorAll('.copy-link').forEach(function (copy) {
+    copy.addEventListener('click', function () {
+      var url = location.href.split('#')[0];
+      var done = function () { copy.lastChild.textContent = 'Copiado!'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
+      else done();
+    });
   });
+
+  // No computador: os passos são para o celular; mostra o endereço para abrir lá.
+  if (platform === 'desktop') {
+    body.classList.add('is-pc');
+    document.querySelectorAll('.note.pc .host').forEach(function (b) { b.textContent = location.host; });
+  }
 })();
 </script>
 </body>
