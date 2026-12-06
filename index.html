@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Owan – Japonês, receitas e cultura</title>
+<meta name="description" content="Uma tigela não faz a refeição. Mas faz parte dela. O Owan acompanha o seu estudo de japonês com cartões, simulados, receitas e cultura do Japão. Grátis, sem loja e sem cadastro.">
+<meta name="theme-color" content="#8FD0F2">
+<meta property="og:title" content="Owan · japonês e cultura do Japão">
+<meta property="og:description" content="Uma tigela não faz a refeição. Mas faz parte dela. Pequenas experiências de japonês e cultura do Japão para acompanhar o seu estudo. Grátis e sem cadastro.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="owan">
+
+<!-- Se alguém abrir esta página já dentro do app instalado, vai direto para o app. -->
+<script>
+  try {
+    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) {
+      location.replace('/app/');
+    }
+  } catch (e) {}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overscroll-behavior:none}
+body{margin:0;overscroll-behavior:none;background:#FFF8EC;color:#3D1F16;font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',system-ui,sans-serif;font-weight:500;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+::selection{background:#D3DFEA;color:inherit}
+::-moz-selection{background:#D3DFEA;color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.page{position:relative;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:.16;z-index:5}
+.defs{position:absolute;width:0;height:0}
+
+/* ---------- peças desenhadas à mão ---------- */
+.w{position:relative;isolation:isolate}
+.bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--c,#FFF8EC);border-radius:var(--r,30px);filter:url(#rgh2)}
+.bg.big{filter:url(#rgh)}
+
+/* botões */
+.btn{--bg:#D63B1F;--fg:#FFFFFF;--br:#D63B1F;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;color:var(--fg);font-weight:900;text-decoration:none;text-align:center;transition:transform .15s}
+.btn.off{--bg:#FFF8EC;--fg:#3D1F16;--br:#3D1F16}
+.btn .bg{border-radius:999px;background:var(--bg);border:3px solid var(--br)}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid #3D1F16;outline-offset:5px;border-radius:999px}
+.btn svg{flex:none}
+.b-s{min-height:48px;padding:0 20px;font-size:17px}
+.b-m{min-height:48px;padding:0 24px;font-size:18px}
+.b-xl{min-height:86px;padding:0 24px;font-size:30px;flex:1 1 200px}
+.b-l{min-height:72px;padding:0 24px;font-size:26px;display:flex;margin-top:14px;width:100%}
+.b-xl2{min-height:80px;padding:0 24px;font-size:28px;flex:1 1 180px}
+.b-l2{min-height:68px;padding:0 24px;font-size:24px;display:flex;margin-top:14px;width:100%}
+
+/* ---------- 1. topo ---------- */
+.hero{position:relative;background:#8FD0F2;padding:20px 24px 0}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.top{position:relative;z-index:1;max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.top img{display:block;height:56px;width:auto}
+.top .wide{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.top .narrow{display:none}
+.hero-col{position:relative;z-index:1;max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 0 96px}
+.pill{padding:3px 14px;font-weight:800;font-size:15px}
+.pill .bg{--c:#FFF8EC;border-radius:999px}
+.peek{position:relative;z-index:1;width:min(430px,86%);aspect-ratio:899/346;overflow:hidden;margin-top:22px;margin-bottom:-6px}
+.peek img{display:block;width:100%;height:auto}
+.card{position:relative;z-index:2;width:100%;padding:34px 28px 30px;text-align:center}
+.card .bg{--r:36px}
+.sticker{position:absolute;top:-18px;right:22px;transform:rotate(-8deg);padding:6px 18px;font-weight:900;font-size:19px;color:#fff}
+.sticker .bg{--c:#D63B1F;border-radius:999px}
+.card h1{font-size:30px;line-height:1.15;font-weight:900}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.micro{margin-top:18px;font-size:16px;font-weight:700;text-wrap:balance}
+.wave{display:block;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:64px;z-index:1}
+
+/* ---------- 2. ideia ---------- */
+.idea{padding:56px 24px 96px}
+.wrap{max-width:1100px;margin:0 auto}
+.h2{font-size:34px;line-height:1.14;font-weight:900;max-width:20em}
+.lead{margin-top:18px;font-size:19px;max-width:38em}
+.label{margin-top:48px;font-size:22px;font-weight:800}
+.grid{display:grid;gap:22px;margin-top:18px}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.grid.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:32px}
+.tile{min-width:0;padding:26px 22px 28px;display:flex;flex-direction:column;gap:14px}
+.tile .art{display:flex;justify-content:center;height:140px}
+.tile .art svg{display:block;height:100%;width:auto;filter:url(#rgh2)}
+.tile h3{font-size:24px;line-height:1.15;font-weight:800}
+.tile p{font-size:17px}
+
+/* ---------- 3. a sua parte ---------- */
+.part{position:relative;background:#CDEDD2;padding:92px 24px 84px}
+.part .lead{margin-top:14px;max-width:36em}
+.step{min-width:0;padding:26px 22px 28px;display:flex;flex-direction:column;gap:12px}
+.step:nth-child(odd){transform:rotate(-1deg)}
+.step:nth-child(even){transform:rotate(1deg)}
+.step .bg{--c:#FFFFFF;--r:28px}
+.num{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff}
+.num .bg{--c:#D63B1F;border-radius:50%}
+.step .num{position:absolute;top:-14px;left:18px;z-index:1}
+.sart{display:flex;justify-content:center;height:120px;margin-bottom:4px}
+.sart svg{display:block;height:100%;width:auto;filter:url(#rgh2)}
+.nw{white-space:nowrap}
+.step h3{font-size:23px;line-height:1.15;font-weight:800}
+.step p{font-size:17px}
+.top-wave{display:block;position:absolute;left:0;right:0;top:-1px;width:100%;height:44px}
+
+/* ---------- 4. instalar de novo ---------- */
+.last{position:relative;background:#FFE28F;padding:92px 24px 28px}
+.last-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:36px 56px}
+.mog{flex:1 1 260px;max-width:360px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.mog img{display:block;width:100%;max-width:330px;height:auto}
+.bubble{padding:12px 24px;text-align:center;margin-bottom:24px}
+.bubble .bg{--r:26px;--c:#FFF8EC}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-12px;width:26px;height:26px;background:#FFF8EC;transform:translateX(-50%) rotate(45deg);z-index:-1}
+.bubble .ja{font-size:32px;line-height:1.2;font-weight:900}
+.bubble .pt{font-size:16px;font-weight:700}
+.cta{flex:1.2 1 320px;min-width:0}
+.cta h2{font-size:36px;line-height:1.1;font-weight:900}
+.cta .sub{margin-top:12px;font-size:19px;max-width:26em}
+.cta .card2{margin-top:28px;padding:26px 24px;max-width:600px}
+.cta .card2 .bg{--r:34px}
+.cta .micro{margin-top:16px}
+footer{max-width:1100px;margin:52px auto 0;padding-top:20px;border-top:2px dashed #3D1F16;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:700}
+footer img{display:block;height:44px;width:auto}
+
+/* ---------- janela do passo a passo ---------- */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(61,31,22,.55)}
+.modal.open{display:flex}
+.sheet{position:relative;isolation:isolate;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:30px 26px 26px;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet .bg{--r:34px}
+@keyframes up{from{transform:translateY(26px);opacity:0}}
+.sheet .x{position:absolute;top:10px;right:10px;width:48px;height:48px;display:grid;place-items:center}
+.sheet .x .bg{--c:#FFE28F;border-radius:50%}
+.sheet .x svg{width:22px;height:22px}
+.sheet .tag{display:inline-block;padding:2px 14px;font-weight:800;font-size:14px;color:#fff}
+.sheet .tag .bg{--c:#D63B1F;border-radius:999px}
+.sheet h2{margin-top:12px;font-size:28px;line-height:1.15;font-weight:900;padding-right:44px}
+.sheet .intro{margin-top:8px;font-size:17px}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps .n{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff}
+.steps .n .bg{--c:#D63B1F;border-radius:50%}
+.steps .t{padding-top:7px;font-size:18px;line-height:1.35}
+.steps .t b{font-weight:900}
+.steps .ico{display:inline-block;vertical-align:-5px;margin:0 2px}
+.note{margin-top:20px;padding:14px 16px;font-size:16px;font-weight:700}
+.note .bg{--c:#FFE28F;--r:22px}
+.warn .bg{--c:#FFCB45}
+.warn{display:none;margin-top:14px}
+.warn.show{display:block}
+.warn .btn{margin-top:10px}
+.go{display:flex;margin-top:22px;width:100%;min-height:72px;padding:0 24px;font-size:24px}
+.close-txt{display:block;margin:12px auto 0;padding:10px 16px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+
+/* barra de rolagem: escondida na página, verde nas áreas internas (igual ao app) */
+html,body{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+.sheet{scrollbar-width:thin;scrollbar-color:#137A34 transparent}
+.sheet::-webkit-scrollbar{width:10px}
+.sheet::-webkit-scrollbar-track{background:transparent}
+.sheet::-webkit-scrollbar-thumb{background:#137A34;border-radius:999px;border:3px solid #fff}
+.sheet::-webkit-scrollbar-button{display:none;height:0}
+
+/* ---------- responsivo ---------- */
+@media (max-width:760px){
+  .h2{font-size:30px}
+  .cta h2{font-size:32px}
+}
+@media (max-width:560px){
+  .top .wide{display:none}
+  .top .narrow{display:inline-flex}
+  .top img{height:48px}
+  .hero{padding:16px 18px 0}
+  .hero-col{padding:24px 0 84px}
+  .card{padding:30px 20px 24px}
+  .card h1{font-size:27px}
+  .b-xl{min-height:78px;font-size:27px}
+  .b-l{min-height:66px;font-size:21px;padding:0 14px;gap:10px}
+  .idea{padding:44px 18px 80px}
+  .part{padding:80px 18px 70px}
+  .last{padding:80px 18px 24px}
+  .lead,.cta .sub{font-size:17px}
+  .label{margin-top:40px;font-size:20px}
+  .h2{font-size:28px}
+  .cta h2{font-size:30px}
+  .tile h3{font-size:22px}
+  .cta .card2{padding:22px 18px}
+  .b-xl2{min-height:74px;font-size:26px}
+  .b-l2{min-height:62px;font-size:21px;padding:0 14px;gap:10px}
+  .bubble .ja{font-size:28px}
+  .modal{align-items:flex-end;padding:0}
+  .sheet{width:100%;max-height:92dvh;padding:28px 20px calc(22px + env(safe-area-inset-bottom));border-radius:0}
+  .sheet .bg{--r:30px}
+  .sheet h2{font-size:25px}
+  .steps .t{font-size:17px}
+}
+@media (max-width:380px){
+  .card h1{font-size:24px}
+  .b-xl{font-size:24px;gap:8px}
+  .b-xl2{font-size:23px;gap:8px}
+  .b-l{font-size:19px}
+  .b-l2{font-size:19px}
+  .pill{font-size:14px}
+  .sticker{right:12px;font-size:17px}
+  .steps li{grid-template-columns:38px minmax(0,1fr);gap:10px}
+  .steps .n{width:38px;height:38px;font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- filtros do traço à mão -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rgh" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
+    <filter id="rgh2" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+    <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .24  0 0 0 0 .12  0 0 0 0 .09  0 0 0 1.1 -.45"/></filter>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></g></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="19" r="2.4"/></g></symbol>
+  </defs>
+</svg>
+
+<svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" filter="url(#grao)"/></svg>
+
+<!-- ============ 1. TOPO: instalar no meio ============ -->
+<section class="hero">
+  <svg class="hero-art" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g filter="url(#rgh2)">
+      <circle cx="1352" cy="190" r="86" fill="#E34528"/>
+      <g fill="#FFF8EC">
+        <ellipse cx="170" cy="250" rx="112" ry="28"/><circle cx="128" cy="226" r="30"/><circle cx="194" cy="212" r="40"/>
+        <ellipse cx="1190" cy="372" rx="92" ry="24"/><circle cx="1158" cy="354" r="26"/><circle cx="1214" cy="344" r="32"/>
+        <ellipse cx="96" cy="500" rx="74" ry="20"/><circle cx="68" cy="484" r="22"/><circle cx="110" cy="476" r="26"/>
+      </g>
+    </g>
+  </svg>
+
+  <header class="top">
+    <img src="/assets/logotipo.svg" alt="owan お碗" width="85" height="56">
+    <div class="wide">
+      <button type="button" class="btn b-s" data-p="android"><span class="bg"></span>Android</button>
+      <button type="button" class="btn b-s" data-p="ios"><span class="bg"></span>iPhone</button>
+      <a class="btn b-s" data-p="desktop" href="/app/"><span class="bg"></span>Navegador</a>
+    </div>
+    <button type="button" class="btn b-m narrow" id="top-install"><span class="bg"></span>Instalar</button>
+  </header>
+
+  <div class="hero-col">
+    <div class="pill w"><span class="bg"></span><span lang="ja">まいにち、すこしずつ。</span></div>
+
+    <div class="peek">
+      <img src="/assets/mogumi.svg" alt="Mogumi, o tanuki do Owan, espiando por trás do cartão" width="899" height="635">
+    </div>
+
+    <div class="card w" id="instalar">
+      <span class="bg big"></span>
+      <span class="sticker w"><span class="bg"></span>grátis</span>
+      <h1>Instale o&nbsp;Owan no&nbsp;seu&nbsp;celular</h1>
+      <div class="row">
+        <button type="button" class="btn b-xl" data-p="android"><span class="bg"></span><svg width="28" height="28" aria-hidden="true"><use href="#i-down"/></svg>Android</button>
+        <button type="button" class="btn b-xl" data-p="ios"><span class="bg"></span><svg width="28" height="28" aria-hidden="true"><use href="#i-down"/></svg>iPhone</button>
+      </div>
+      <a class="btn b-l" data-p="desktop" href="/app/"><span class="bg"></span><svg width="30" height="30" aria-hidden="true"><use href="#i-pc"/></svg>Usar no&nbsp;navegador</a>
+      <div class="micro">Funciona sem instalar nada. Sem loja e&nbsp;sem&nbsp;cadastro.</div>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path filter="url(#rgh)" fill="#FFF8EC" d="M0 90V52C50 18 112 16 160 46C200 6 280 2 330 40C380 8 450 8 492 42C540 4 620 6 666 40C716 12 790 10 836 44C884 6 966 4 1014 40C1060 12 1130 10 1176 42C1226 8 1300 8 1346 40C1388 20 1418 26 1440 40V90Z"/>
+  </svg>
+</section>
+
+<!-- ============ 2. A IDEIA + DENTRO DO OWAN ============ -->
+<section class="idea">
+  <div class="wrap">
+    <h2 class="h2">Uma tigela não faz a&nbsp;refeição. Mas faz parte&nbsp;dela.</h2>
+    <p class="lead">O&nbsp;Owan não ensina japonês sozinho e&nbsp;não faz o&nbsp;seu esforço por você. Ele é&nbsp;como a&nbsp;tigela na&nbsp;mesa: um&nbsp;apoio que acompanha a&nbsp;refeição, com pequenas experiências de&nbsp;aprendizado.</p>
+
+    <div class="label">O&nbsp;que tem lá&nbsp;dentro</div>
+
+    <div class="grid g3">
+      <div class="tile w">
+        <span class="bg big" style="--c:#FFCB45"></span>
+        <div class="art">
+          <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+            <path d="M50 70H150V108Q150 128 130 128H70Q50 128 50 108Z" fill="#583623"/>
+            <rect x="42" y="60" width="116" height="14" rx="7" fill="#925F3F"/>
+            <rect x="92" y="48" width="16" height="14" rx="6" fill="#583623"/>
+            <rect x="24" y="84" width="26" height="9" rx="4" fill="#583623"/><rect x="150" y="84" width="26" height="9" rx="4" fill="#583623"/>
+            <g stroke="#FFF8EC" stroke-width="6" stroke-linecap="round" fill="none"><path d="M70 42C60 30 80 24 70 10"/><path d="M130 42C120 30 140 24 130 10"/></g>
+            <circle cx="164" cy="44" r="24" fill="#E34528"/><circle cx="164" cy="44" r="17" fill="#FFF8EC"/>
+            <path d="M164 44V32M164 44L172 48" stroke="#3D1F16" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <h3>Receitas para cozinhar&nbsp;junto</h3>
+        <p>Passo a&nbsp;passo com timer. Ingredientes e&nbsp;ações também aparecem em&nbsp;japonês.</p>
+      </div>
+
+      <div class="tile w">
+        <span class="bg big" style="--c:#94D68E"></span>
+        <div class="art">
+          <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+            <rect x="60" y="26" width="86" height="104" rx="14" fill="#FFF8EC" opacity=".7" transform="rotate(-10 103 78)"/>
+            <rect x="64" y="20" width="86" height="104" rx="14" fill="#FFFFFF" transform="rotate(7 107 72)"/>
+            <text x="108" y="98" text-anchor="middle" font-size="64" font-weight="800" fill="#E34528" style="font-family:'M PLUS Rounded 1c',sans-serif">あ</text>
+          </svg>
+        </div>
+        <h3>Cartões para&nbsp;treinar</h3>
+        <p>Hiragana, katakana e&nbsp;kanji. Vire o&nbsp;cartão e&nbsp;diga se&nbsp;lembrou, no&nbsp;seu&nbsp;ritmo.</p>
+      </div>
+
+      <div class="tile w">
+        <span class="bg big" style="--c:#A8D2FF"></span>
+        <div class="art">
+          <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+            <rect x="48" y="14" width="96" height="122" rx="10" fill="#FFFFFF" transform="rotate(-4 96 75)"/>
+            <g transform="rotate(-4 96 75)">
+              <circle cx="68" cy="42" r="8" fill="#1F9D47"/><rect x="84" y="39" width="46" height="6" rx="3" fill="#3D1F16"/>
+              <circle cx="68" cy="66" r="8" fill="#1F9D47"/><rect x="84" y="63" width="38" height="6" rx="3" fill="#3D1F16"/>
+              <circle cx="68" cy="90" r="8" fill="#E34528"/><rect x="84" y="87" width="44" height="6" rx="3" fill="#3D1F16"/>
+              <circle cx="68" cy="114" r="8" fill="#FFFFFF" stroke="#3D1F16" stroke-width="3"/><rect x="84" y="111" width="30" height="6" rx="3" fill="#3D1F16"/>
+            </g>
+            <g transform="rotate(38 150 96)"><rect x="140" y="52" width="16" height="70" rx="3" fill="#FFCB45"/><path d="M140 122H156L148 140Z" fill="#F1DABC"/><path d="M145 133H151L148 140Z" fill="#3D1F16"/><rect x="140" y="46" width="16" height="10" rx="3" fill="#E34528"/></g>
+          </svg>
+        </div>
+        <h3>Simulados da&nbsp;JLPT</h3>
+        <p>Provas no&nbsp;formato da&nbsp;JLPT para conferir o&nbsp;que já&nbsp;ficou na&nbsp;memória.</p>
+      </div>
+
+      <div class="tile w">
+        <span class="bg big" style="--c:#F6BE95"></span>
+        <div class="art">
+          <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+            <ellipse cx="100" cy="134" rx="78" ry="12" fill="#E8A57A"></ellipse>
+            <rect x="34" y="34" width="132" height="20" rx="10" fill="#E34528"></rect>
+            <rect x="46" y="22" width="108" height="14" rx="7" fill="#3D1F16"></rect>
+            <rect x="48" y="64" width="104" height="13" rx="6" fill="#E34528"></rect>
+            <rect x="94" y="52" width="12" height="14" fill="#E34528"></rect>
+            <rect x="56" y="52" width="18" height="84" rx="8" fill="#E34528"></rect>
+            <rect x="126" y="52" width="18" height="84" rx="8" fill="#E34528"></rect>
+            <g fill="#FFF8EC"><circle cx="172" cy="34" r="9"></circle><circle cx="182" cy="44" r="9"></circle><circle cx="170" cy="50" r="9"></circle><circle cx="160" cy="42" r="9"></circle></g>
+            <circle cx="171" cy="42" r="5" fill="#E34528"></circle>
+            <g fill="#FFF8EC"><circle cx="24" cy="86" r="7"></circle><circle cx="32" cy="94" r="7"></circle><circle cx="22" cy="100" r="7"></circle><circle cx="15" cy="92" r="7"></circle></g>
+            <circle cx="23" cy="93" r="4" fill="#E34528"></circle>
+          </svg>
+        </div>
+        <h3>Cultura do&nbsp;Japão</h3>
+        <p>Festas, costumes e&nbsp;comidas, com as&nbsp;palavras em&nbsp;japonês e&nbsp;a&nbsp;tradução logo&nbsp;embaixo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. A SUA PARTE ============ -->
+<section class="part">
+  <svg class="top-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path filter="url(#rgh)" fill="#FFF8EC" d="M0 0H1440V22C1390 52 1330 52 1280 24C1230 54 1160 54 1110 24C1060 52 990 52 940 24C890 54 820 54 770 24C720 52 650 52 600 24C550 54 480 54 430 24C380 52 310 52 260 24C210 54 140 54 90 26C50 50 20 48 0 34Z"/>
+  </svg>
+  <div class="wrap">
+    <h2 class="h2">O&nbsp;aprendizado é&nbsp;seu. A&nbsp;companhia é&nbsp;nossa.</h2>
+    <p class="lead">O&nbsp;Owan ajuda, mas não aprende por você. Para o&nbsp;japonês ficar, a&nbsp;sua parte é&nbsp;esta:</p>
+
+    <div class="grid g4">
+      <div class="step w"><span class="bg big"></span>
+        <div class="num w"><span class="bg"></span>1</div>
+        <div class="sart"><svg viewBox="0 0 200 130" aria-hidden="true" focusable="false">
+            <rect x="34" y="92" width="132" height="30" rx="10" fill="#E34528"></rect><rect x="44" y="99" width="112" height="8" rx="4" fill="#FFF8EC"></rect>
+            <g transform="rotate(-4 100 76)"><rect x="46" y="62" width="112" height="30" rx="10" fill="#94D68E"></rect><rect x="56" y="69" width="92" height="8" rx="4" fill="#FFF8EC"></rect></g>
+            <g transform="rotate(3 100 44)"><rect x="40" y="30" width="118" height="30" rx="10" fill="#A8D2FF"></rect><rect x="50" y="37" width="98" height="8" rx="4" fill="#FFF8EC"></rect><path d="M126 30H142V68L134 60L126 68Z" fill="#FFCB45"></path></g>
+          </svg></div>
+        <h3>Estude por conta&nbsp;própria</h3>
+        <p>Aulas, livros, cursos: o&nbsp;que funcionar para você. O&nbsp;Owan não é&nbsp;um&nbsp;curso completo e&nbsp;não quer&nbsp;ser.</p>
+      </div>
+      <div class="step w"><span class="bg big"></span>
+        <div class="num w"><span class="bg"></span>2</div>
+        <div class="sart"><svg viewBox="0 0 200 130" aria-hidden="true" focusable="false">
+            <path d="M40 22H128Q150 22 150 44V76Q150 98 128 98H84L58 120L62 98H40Q18 98 18 76V44Q18 22 40 22Z" fill="#FFCB45"></path>
+            <text x="84" y="80" text-anchor="middle" font-size="54" font-weight="900" fill="#3D1F16" style="font-family:'M PLUS Rounded 1c',sans-serif">あ！</text>
+            <g stroke="#E34528" stroke-width="9" stroke-linecap="round" fill="none"><path d="M164 46Q174 60 164 74"></path><path d="M180 34Q198 60 180 86"></path></g>
+          </svg></div>
+        <h3>Pratique em&nbsp;voz&nbsp;alta</h3>
+        <p>Repita as&nbsp;palavras, escreva à&nbsp;mão, ouça japonês. Só&nbsp;ler não&nbsp;fixa.</p>
+      </div>
+      <div class="step w"><span class="bg big"></span>
+        <div class="num w"><span class="bg"></span>3</div>
+        <div class="sart"><svg viewBox="0 0 200 130" aria-hidden="true" focusable="false">
+            <rect x="36" y="20" width="128" height="104" rx="16" fill="#FFF1DC"></rect>
+            <path d="M36 36Q36 20 52 20H148Q164 20 164 36V46H36Z" fill="#E34528"></path>
+            <rect x="62" y="10" width="10" height="22" rx="5" fill="#3D1F16"></rect><rect x="128" y="10" width="10" height="22" rx="5" fill="#3D1F16"></rect>
+            <g fill="#94D68E"><circle cx="66" cy="68" r="14"></circle><circle cx="100" cy="68" r="14"></circle><circle cx="134" cy="68" r="14"></circle><circle cx="66" cy="102" r="14"></circle><circle cx="100" cy="102" r="14"></circle></g>
+            <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M59 68L64 73L73 63"></path><path d="M93 68L98 73L107 63"></path><path d="M127 68L132 73L141 63"></path><path d="M59 102L64 107L73 97"></path><path d="M93 102L98 107L107 97"></path></g>
+            <circle cx="134" cy="102" r="14" fill="none" stroke="#E34528" stroke-width="5" stroke-dasharray="7 6"></circle>
+          </svg></div>
+        <h3>Volte todos os&nbsp;dias</h3>
+        <p>Alguns minutos por dia valem mais do&nbsp;que uma tarde inteira de&nbsp;vez em&nbsp;quando.</p>
+      </div>
+      <div class="step w"><span class="bg big"></span>
+        <div class="num w"><span class="bg"></span>4</div>
+        <div class="sart"><svg viewBox="0 0 200 130" aria-hidden="true" focusable="false">
+            <rect x="38" y="12" width="104" height="114" rx="12" fill="#A8D2FF" transform="rotate(-5 90 69)"></rect>
+            <g transform="rotate(-5 90 69)"><rect x="54" y="36" width="58" height="8" rx="4" fill="#3D1F16"></rect><rect x="54" y="60" width="44" height="8" rx="4" fill="#3D1F16"></rect><rect x="54" y="84" width="52" height="8" rx="4" fill="#3D1F16"></rect><rect x="54" y="106" width="34" height="8" rx="4" fill="#3D1F16"></rect></g>
+            <circle cx="96" cy="66" r="40" fill="none" stroke="#E34528" stroke-width="10"></circle>
+            <g transform="rotate(32 158 78)"><rect x="150" y="30" width="18" height="72" rx="4" fill="#FFCB45"></rect><rect x="150" y="22" width="18" height="14" rx="5" fill="#F6BE95"></rect><path d="M150 102H168L159 122Z" fill="#F1DABC"></path><path d="M155 113H163L159 122Z" fill="#3D1F16"></path></g>
+          </svg></div>
+        <h3>Confira e&nbsp;corrija</h3>
+        <p>Faça os&nbsp;simulados, veja onde errou e&nbsp;volte a&nbsp;esse ponto. Errar faz&nbsp;parte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. INSTALAR DE NOVO ============ -->
+<section class="last">
+  <svg class="top-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path filter="url(#rgh)" fill="#CDEDD2" d="M0 0H1440V22C1390 52 1330 52 1280 24C1230 54 1160 54 1110 24C1060 52 990 52 940 24C890 54 820 54 770 24C720 52 650 52 600 24C550 54 480 54 430 24C380 52 310 52 260 24C210 54 140 54 90 26C50 50 20 48 0 34Z"/>
+  </svg>
+  <div class="last-in">
+    <div class="mog">
+      <div class="bubble w"><span class="bg"></span>
+        <div class="ja" lang="ja"><span class="nw">いっしょに</span> <span class="nw">がんばろう！</span></div>
+        <div class="pt">Vamos&nbsp;juntos!</div>
+      </div>
+      <img src="/assets/mogumi.svg" alt="Mogumi, o tanuki do Owan" width="899" height="635" loading="lazy">
+    </div>
+
+    <div class="cta">
+      <h2>Coloque o&nbsp;Owan na&nbsp;sua&nbsp;rotina.</h2>
+      <p class="sub">Instale agora e&nbsp;use um&nbsp;pouquinho todo&nbsp;dia, junto com os&nbsp;seus&nbsp;estudos.</p>
+
+      <div class="card2 w">
+        <span class="bg big"></span>
+        <div class="row" style="margin-top:0">
+          <button type="button" class="btn b-xl2" data-p="android"><span class="bg"></span><svg width="26" height="26" aria-hidden="true"><use href="#i-down"/></svg>Android</button>
+          <button type="button" class="btn b-xl2" data-p="ios"><span class="bg"></span><svg width="26" height="26" aria-hidden="true"><use href="#i-down"/></svg>iPhone</button>
+        </div>
+        <a class="btn b-l2" data-p="desktop" href="/app/"><span class="bg"></span><svg width="28" height="28" aria-hidden="true"><use href="#i-pc"/></svg>Usar no&nbsp;navegador</a>
+        <div class="micro">Grátis. Sem loja e&nbsp;sem&nbsp;cadastro.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <img src="/assets/logotipo.svg" alt="owan お碗" width="67" height="44" loading="lazy">
+    <span>© 2026&nbsp;Owan</span>
+  </footer>
+</section>
+
+</div>
+
+<!-- ============ JANELAS: PASSO A PASSO ============ -->
+<div class="modal" id="m-android" role="dialog" aria-modal="true" aria-labelledby="t-android" hidden>
+  <div class="sheet w">
+    <span class="bg big"></span>
+    <button type="button" class="x w" data-close aria-label="Fechar"><span class="bg"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#3D1F16" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <span class="tag w"><span class="bg"></span>Android</span>
+    <h2 id="t-android">Instalar no&nbsp;Android</h2>
+    <p class="intro">São quatro toques. O&nbsp;ícone do&nbsp;Owan fica na&nbsp;sua tela inicial, como qualquer outro&nbsp;app.</p>
+    <ol class="steps">
+      <li><span class="n w"><span class="bg"></span>1</span><div class="t">Toque em&nbsp;<b>Abrir o&nbsp;Owan</b>, aqui embaixo.</div></li>
+      <li><span class="n w"><span class="bg"></span>2</span><div class="t">No&nbsp;Chrome, toque nos três pontinhos <svg class="ico" width="24" height="24" aria-label="menu"><use href="#i-dots"/></svg> no&nbsp;canto de&nbsp;cima.</div></li>
+      <li><span class="n w"><span class="bg"></span>3</span><div class="t">Escolha <b>Instalar app</b>. Em&nbsp;alguns celulares aparece como <b>Adicionar à&nbsp;tela&nbsp;inicial</b>.</div></li>
+      <li><span class="n w"><span class="bg"></span>4</span><div class="t">Confirme em&nbsp;<b>Instalar</b>. Pronto: é&nbsp;só abrir pelo&nbsp;ícone.</div></li>
+    </ol>
+    <div class="note w"><span class="bg"></span>Os passos 2 a&nbsp;4 são feitos depois que o&nbsp;Owan abrir. Se&nbsp;o&nbsp;navegador oferecer a&nbsp;instalação sozinho, é&nbsp;só aceitar.</div>
+    <a class="btn go" href="/app/?instalar=android" data-go><span class="bg"></span>Abrir o&nbsp;Owan</a>
+    <button type="button" class="close-txt" data-close>Agora não</button>
+  </div>
+</div>
+
+<div class="modal" id="m-ios" role="dialog" aria-modal="true" aria-labelledby="t-ios" hidden>
+  <div class="sheet w">
+    <span class="bg big"></span>
+    <button type="button" class="x w" data-close aria-label="Fechar"><span class="bg"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#3D1F16" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <span class="tag w"><span class="bg"></span>iPhone</span>
+    <h2 id="t-ios">Instalar no&nbsp;iPhone</h2>
+    <p class="intro">No&nbsp;iPhone a&nbsp;instalação é&nbsp;feita pelo <b>Safari</b> e&nbsp;leva menos de&nbsp;um&nbsp;minuto.</p>
+    <div class="note warn w" id="ios-warn"><span class="bg"></span>Você parece estar num&nbsp;navegador dentro de&nbsp;outro app (como Instagram ou&nbsp;WhatsApp). Copie o&nbsp;endereço e&nbsp;abra no&nbsp;Safari.
+      <button type="button" class="btn b-s" id="copy-link"><span class="bg"></span>Copiar endereço</button>
+    </div>
+    <ol class="steps">
+      <li><span class="n w"><span class="bg"></span>1</span><div class="t">Toque em&nbsp;<b>Abrir o&nbsp;Owan</b>, aqui embaixo.</div></li>
+      <li><span class="n w"><span class="bg"></span>2</span><div class="t">Toque no&nbsp;botão <b>Compartilhar</b> <svg class="ico" width="24" height="24" aria-label="compartilhar"><use href="#i-share"/></svg>, na&nbsp;barra do&nbsp;Safari.</div></li>
+      <li><span class="n w"><span class="bg"></span>3</span><div class="t">Role a&nbsp;lista e&nbsp;toque em&nbsp;<b>Adicionar à&nbsp;Tela de&nbsp;Início</b>.</div></li>
+      <li><span class="n w"><span class="bg"></span>4</span><div class="t">Toque em&nbsp;<b>Adicionar</b>, no&nbsp;canto de&nbsp;cima. O&nbsp;ícone do&nbsp;Owan aparece na&nbsp;tela.</div></li>
+    </ol>
+    <div class="note w"><span class="bg"></span>Faça os passos 2 a&nbsp;4 depois que o&nbsp;Owan abrir, e&nbsp;não nesta página. Assim o&nbsp;iPhone guarda o&nbsp;ícone certo e&nbsp;abre direto no&nbsp;app.</div>
+    <a class="btn go" href="/app/?instalar=ios" data-go><span class="bg"></span>Abrir o&nbsp;Owan</a>
+    <button type="button" class="close-txt" data-close>Agora não</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var platform = 'desktop';
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) platform = 'ios';
+  else if (/Android/i.test(ua)) platform = 'android';
+
+  // O botão da plataforma detectada fica vermelho; os outros ficam creme.
+  document.querySelectorAll('.btn[data-p]').forEach(function (b) {
+    if (b.dataset.p !== platform) b.classList.add('off');
+  });
+
+  var body = document.body, current = null, lastFocus = null;
+
+  function open(p) {
+    var m = document.getElementById('m-' + p);
+    if (!m) return;
+    lastFocus = document.activeElement;
+    m.hidden = false;
+    m.classList.add('open');
+    body.classList.add('lock');
+    current = m;
+    if (p === 'ios') {
+      var inApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|Snapchat|Twitter|LinkedInApp/i.test(ua);
+      document.getElementById('ios-warn').classList.toggle('show', inApp);
+    }
+    var first = m.querySelector('[data-close]');
+    if (first) first.focus();
+  }
+  function close() {
+    if (!current) return;
+    current.classList.remove('open');
+    current.hidden = true;
+    body.classList.remove('lock');
+    current = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // No Android, se o Chrome já oferecer a instalação, um toque instala direto.
+  var installPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installPrompt = e; });
+  window.addEventListener('appinstalled', function () { installPrompt = null; close(); });
+  function start(p) {
+    if (p === 'android' && installPrompt) {
+      var ev = installPrompt; installPrompt = null;
+      ev.prompt();
+      ev.userChoice.then(function (r) { if (!r || r.outcome !== 'accepted') open('android'); });
+      return;
+    }
+    open(p);
+  }
+
+  document.querySelectorAll('button[data-p]').forEach(function (b) {
+    b.addEventListener('click', function () { start(b.dataset.p); });
+  });
+  document.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', close);
+  });
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!current) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      var f = current.querySelectorAll('button, a[href]');
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  // Botão "Instalar" do topo no celular: abre o passo a passo da plataforma; no resto, rola até o cartão.
+  document.getElementById('top-install').addEventListener('click', function () {
+    if (platform === 'android' || platform === 'ios') start(platform);
+    else document.getElementById('instalar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // Copiar endereço (aviso de navegador dentro de outro app).
+  var copy = document.getElementById('copy-link');
+  if (copy) copy.addEventListener('click', function () {
+    var url = location.href.split('#')[0];
+    var done = function () { copy.lastChild.textContent = 'Copiado!'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
+    else done();
+  });
+})();
+</script>
+</body>
+</html>
